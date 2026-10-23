@@ -52,6 +52,7 @@ services:
       - K6_PROMETHEUS_RW_TREND_STATS=p(95),p(99),min,max # Custom trend stats
     volumes:
       - ./k6:/scripts # Mounts local k6 scripts
+      - ./libs:/libs # Mounts local libraries for k6
     # command: run --out experimental-prometheus-rw /scripts/script.js # Runs the main k6 script
     networks:
       - k6-net

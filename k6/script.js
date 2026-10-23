@@ -112,7 +112,8 @@ export function createUser() {
 }
 
 // Include per-scenario counts in the stdout summary
-import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.4/index.js';
+import { textSummary } from '/libs/k6-summary.js';
+//import { textSummary } from "https://jslib.k6.io/k6-summary/0.0.4/index.js";
 export function handleSummary(data) {
   const getCnt = data.metrics.ss_get_users_count?.values?.count || 0;
   const postCnt = data.metrics.ss_post_users_count?.values?.count || 0;
