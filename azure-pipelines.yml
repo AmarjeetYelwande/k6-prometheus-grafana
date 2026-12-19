@@ -1,0 +1,37 @@
+trigger:
+  branches:
+    include:
+      - main
+pr:
+  branches:
+    include:
+      - main      
+      
+pool:
+  vmImage: 'ubuntu-26.04'
+
+steps:
+- task: DockerCompose@1
+  displayName: "Build Containers and bring up"
+  inputs:
+    containerregistrytype: 'Azure Container Registry'
+    dockerComposeFile: "docker-compose.yml"
+    action: "Run a Docker Compose command"
+    dockerComposeCommand: "up -d"
+    projectName: "K6 Test"
+
+- task: DockerCompose@1
+  displayName: "Docker compose run K6"
+  inputs:
+    containerregistrytype: "Azure Container Registry"
+    dockerComposeFile: "docker-compose.yml"
+    action: "Run a Docker Compose command"
+    dockerComposeCommand: "run --rm k6 run --out experimental-prometheus-rw /scripts/script.js"
+    projectName: "K6 Test"
+
+
+
+
+
+
+
