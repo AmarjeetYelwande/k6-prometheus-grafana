@@ -1,0 +1,29 @@
+name: Run K6 Tests
+
+on:
+  push:
+    branches:
+    - main
+ 
+  pull_request:
+    branches:
+    - main
+
+jobs:
+  docker:
+    timeout-minutes: 10
+    runs-on: ubuntu-26.04
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v1
+
+    - name: Start containers
+      run: docker-compose -f "docker-compose.yml" up -d --build
+
+    - name: Run K6 tests
+      run: docker-compose -f "docker-compose.yml" run --rm k6 run --out experimental-prometheus-rw /scripts/script.js
+
+    - name: Stop containers
+      if: always()
+      run: docker-compose -f "docker-compose.yml" down
