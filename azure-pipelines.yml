@@ -18,7 +18,7 @@ steps:
     dockerComposeFile: "docker-compose.yml"
     action: "Run a Docker Compose command"
     dockerComposeCommand: "up -d"
-    projectName: "K6 Test"
+    projectName: "k6-test"
 
 - task: DockerCompose@1
   displayName: "Docker compose run K6"
@@ -27,4 +27,13 @@ steps:
     dockerComposeFile: "docker-compose.yml"
     action: "Run a Docker Compose command"
     dockerComposeCommand: "run --rm k6 run --out experimental-prometheus-rw /scripts/script.js"
-    projectName: "K6 Test"
+    projectName: "k6-test"
+
+- task: DockerCompose@1
+  displayName: "Bring down containers"
+  inputs:
+    containerregistrytype: "Azure Container Registry"
+    dockerComposeFile: "docker-compose.yml"
+    action: "Run a Docker Compose command"
+    dockerComposeCommand: "down -d"
+    projectName: "k6-test"
