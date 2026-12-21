@@ -35,5 +35,5 @@ steps:
     containerregistrytype: "Azure Container Registry"
     dockerComposeFile: "docker-compose.yml"
     action: "Run a Docker Compose command"
-    dockerComposeCommand: "down -d"
+    dockerComposeCommand: "down"
     projectName: "k6-test"
